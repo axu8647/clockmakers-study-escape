@@ -105,8 +105,8 @@ function drawBookshelf(c, s) {
       c.fillRect(x, y + 78 - h, w, h);
       c.fillStyle = "rgba(255,225,160,0.75)"; c.fillRect(x + 2, y + 78 - h + 7, w - 4, 2);
       // numbered spines: the safe-dial clue, hidden in plain sight
-      if (shelf === 1 && [2, 5, 8].includes(i)) {
-        const n = [3, 8, 5][[2, 5, 8].indexOf(i)];
+      if (shelf === 1 && [1, 4, 7].includes(i)) {
+        const n = [3, 8, 5][[1, 4, 7].indexOf(i)];
         c.fillStyle = "#ffd977"; c.beginPath(); c.arc(x + w / 2, y + 44, 10, 0, 7); c.fill();
         text(c, String(n), x + w / 2, y + 45, 14, "#3a2a08", "center", 800, "system-ui, sans-serif");
       }
@@ -114,7 +114,7 @@ function drawBookshelf(c, s) {
     }
     c.fillStyle = "#54391f"; c.fillRect(332, y + 78, 166, 8);
   }
-  text(c, "numbered books…", 415, 448, 14, "#cbb27a", "center");
+  
 }
 
 function star(c, x, y, r, color) {
@@ -139,7 +139,7 @@ function drawPainting(c, s) {
   c.beginPath(); gold.forEach(([x, y], i) => i ? c.lineTo(x, y) : c.moveTo(x, y)); c.stroke(); c.setLineDash([]);
   gold.forEach(([x, y], i) => {
     star(c, x, y, 15, "#ffd977");
-    text(c, ["VII", "IV", "I", "IX"][i], x, y + 30, 15, "#ffe9a8", "center", 800, "Georgia, serif");
+    text(c, ["VII", "IV", "I", "IX"][i], x, i === 3 ? y - 28 : y + 30, 15, "#ffe9a8", "center", 800, "Georgia, serif");
   });
   c.fillStyle = "#16233f"; c.beginPath(); c.moveTo(557, 268); c.lineTo(630, 222); c.lineTo(700, 252); c.lineTo(763, 228); c.lineTo(763, 268); c.closePath(); c.fill();
   text(c, "“Four stars keep the door”", 660, 292, 15, "#d8c690", "center", 600);
@@ -300,7 +300,7 @@ export function drawHud(c, s, hover) {
     c.fillStyle = item && s.selected === item ? "#3d3410" : "#171d2b";
     rr(c, x, 674, 80, 42, 8); c.fill();
     c.strokeStyle = item && s.selected === item ? "#ffd977" : "#39414f"; c.lineWidth = 2; rr(c, x, 674, 80, 42, 8); c.stroke();
-    if (item) { drawItemIcon(c, item, x + 20, 695, 15); text(c, ITEMS[item].name, x + 52, 695, 11.5, "#e8ecf7", "center", 700, "system-ui, sans-serif"); }
+    if (item) { drawItemIcon(c, item, x + 17, 695, 12); text(c, ITEMS[item].name, x + 54, 695, 11, "#e8ecf7", "center", 700, "system-ui, sans-serif"); }
     else text(c, "·", x + 40, 695, 18, "#39414f", "center");
   }
 }
